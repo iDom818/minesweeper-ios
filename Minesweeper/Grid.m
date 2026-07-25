@@ -92,6 +92,7 @@
         [self insertSubview:_gridView belowSubview:_shadowView];
         
         // Create the squares
+        int count = 1;
         self.squares = [[NSMutableArray alloc] init];
         for (int i = 0; i < _game.width; i++) {
             [self.squares addObject:[[NSMutableArray alloc] init]];
@@ -101,6 +102,30 @@
                 square.parent = _shadowView;
                 square.number = 0;
                 square.indexPath = [NSIndexPath indexPathForRow:j inSection:i];
+                if (count <= 8) {
+                    square.number = count;
+                    square.state = SquareStateRevealed;
+                }
+                if (count == 9) {
+                    square.state = SquareStateFlagged;
+                }
+                if (count == 10) {
+                    square.state = SquareStateFlagged;
+                    square.highlight = YES;
+                }
+                if (count == 11) {
+                    square.state = SquareStateQuestion;
+                }
+                if (count == 12) {
+                    square.state = SquareStateRevealed;
+                    square.number = -1;
+                }
+                if (count == 13) {
+                    square.state = SquareStateRevealed;
+                    square.number = -1;
+                    square.highlight = YES;
+                }
+                count++;
                 
                 [[self.squares objectAtIndex:i] addObject:square];
                 [_shadowView addSubview:square];
